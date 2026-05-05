@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Horizon Hotel – Katalog Kamar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../ui/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['DM Sans', 'sans-serif'] },
+          colors: { gold: '#b8913a', 'gold-light': '#d4a955', cream: '#f7f3ee', charcoal: '#1c1c1e' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans bg-cream text-charcoal">
+
+<nav class="navbar-glass sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="../index.html" class="font-serif text-xl font-bold text-charcoal flex items-center gap-2">
+      <i class="bi bi-building text-gold text-2xl"></i>
+      Grand Horizon
+    </a>
+    <div class="hidden md:flex items-center gap-7">
+      <a href="../index.html" data-nav="index.html" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Home</a>
+      <a href="katalog.html" data-nav="katalog.html" class="text-sm font-medium text-gold nav-active">Kamar</a>
+      <a href="../index.html#fasilitas" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Fasilitas</a>
+      <a href="../index.html#kontak" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Kontak</a>
+    </div>
+    <a href="../index.html"
+       class="hidden md:flex items-center gap-2 text-sm font-medium text-charcoal border border-[#e8e0d5] px-4 py-2 rounded-xl hover:bg-charcoal hover:text-white transition-all">
+      <i class="bi bi-arrow-left"></i> Kembali
+    </a>
+    <button class="md:hidden p-2 rounded-lg hover:bg-gray-100" onclick="document.getElementById('mobNav').classList.toggle('hidden')">
+      <i class="bi bi-list text-2xl"></i>
+    </button>
+  </div>
+  <div id="mobNav" class="hidden md:hidden bg-cream border-t border-[#e8e0d5] px-4 py-4 space-y-3">
+    <a href="../index.html" class="block text-sm font-medium text-charcoal hover:text-gold">Home</a>
+    <a href="katalog.html" class="block text-sm font-medium text-gold">Kamar</a>
+    <a href="../index.html#fasilitas" class="block text-sm font-medium text-charcoal hover:text-gold">Fasilitas</a>
+    <a href="../index.html#kontak" class="block text-sm font-medium text-charcoal hover:text-gold">Kontak</a>
+  </div>
+</nav>
+
+<div class="relative bg-charcoal py-16 overflow-hidden">
+  <div class="absolute inset-0 opacity-20"
+       style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=60'); background-size:cover; background-position:center;"></div>
+  <div class="relative max-w-7xl mx-auto px-6 text-center">
+    <p class="text-gold text-xs font-semibold uppercase tracking-widest mb-3">Koleksi Eksklusif</p>
+    <h1 class="font-serif text-4xl font-bold text-white mb-3">Katalog Kamar</h1>
+    <p class="text-white/60 text-sm max-w-md mx-auto">Pilih kamar yang sesuai dengan kebutuhan dan budget Anda</p>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+  <div class="bg-white rounded-2xl p-5 mb-8 shadow-sm border border-[#e8e0d5]">
+      <div class="relative flex-1 w-full">
+        <i class="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+        <input type="search" id="searchRoom" placeholder="Cari kamar, tipe, atau fasilitas..."
+               class="input-gold w-full border border-[#e8e0d5] rounded-xl pl-10 pr-4 py-3 text-sm bg-cream">
+      </div>
+      <select id="sortRoom" onchange="sortRooms(this.value)"
+              class="input-gold border border-[#e8e0d5] rounded-xl px-4 py-3 text-sm bg-cream min-w-[180px]">
+        <option value="default">Urutkan: Default</option>
+        <option value="price-asc">Harga: Terendah</option>
+        <option value="price-desc">Harga: Tertinggi</option>
+        <option value="rating">Rating Tertinggi</option>
+      </select>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mt-4">
+      <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border bg-[#1c1c1e] text-white border-[#1c1c1e] transition-all"
+              data-filter="semua" onclick="filterRooms('semua', this)">
+        <i class="bi bi-grid me-1"></i>Semua
+      </button>
+      <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border bg-white text-[#1c1c1e] border-[#e8e0d5] transition-all"
+              data-filter="standard" onclick="filterRooms('standard', this)">
+        Standard
+      </button>
+      <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border bg-white text-[#1c1c1e] border-[#e8e0d5] transition-all"
+              data-filter="deluxe" onclick="filterRooms('deluxe', this)">
+        Deluxe
+      </button>
+      <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border bg-white text-[#1c1c1e] border-[#e8e0d5] transition-all"
+              data-filter="suite" onclick="filterRooms('suite', this)">
+        Suite
+      </button>
+      <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border bg-white text-[#1c1c1e] border-[#e8e0d5] transition-all"
+              data-filter="family" onclick="filterRooms('family', this)">
+        Family
+      </button>
+      <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border bg-white text-[#1c1c1e] border-[#e8e0d5] transition-all"
+              data-filter="executive" onclick="filterRooms('executive', this)">
+        Executive
+      </button>
+    </div>
+  </div>
+
+  <div id="noResult" class="hidden text-center py-16">
+    <i class="bi bi-search text-4xl text-gray-300 block mb-4"></i>
+    <p class="text-gray-400 font-medium">Kamar tidak ditemukan.</p>
+    <button onclick="resetFilter()" class="mt-4 text-sm text-gold hover:underline">Reset Filter</button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="roomGrid">
+    <div class="rounded-2xl overflow-hidden bg-white">
+      <div class="skeleton h-56 w-full"></div>
+      <div class="p-5 space-y-3">
+        <div class="skeleton h-3 w-1/4 rounded"></div>
+        <div class="skeleton h-5 w-2/3 rounded"></div>
+        <div class="skeleton h-3 w-full rounded"></div>
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+      </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden bg-white">
+      <div class="skeleton h-56 w-full"></div>
+      <div class="p-5 space-y-3">
+        <div class="skeleton h-3 w-1/4 rounded"></div>
+        <div class="skeleton h-5 w-2/3 rounded"></div>
+        <div class="skeleton h-3 w-full rounded"></div>
+        <div class="skeleton h-10 w-full rounded-xl"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-charcoal text-white/60 py-8 mt-10">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="font-serif text-lg text-white mb-2"><i class="bi bi-building text-gold me-2"></i>Grand Horizon Hotel</p>
+    <p class="text-xs">Jl. Minang Kabau, Bungo, Jambi · 0822-2516-3263 · info@grandhorizon.id</p>
+    <p class="text-xs mt-3 text-white/30">&copy; 2026 Grand Horizon Hotel. Dibuat Oleh Dimas Prastyo Aditama.</p>
+  </div>
+</footer>
+
+<button class="float-btn" id="btnBack"><i class="bi bi-arrow-left me-1"></i>Back</button>
+<button class="float-btn" id="btnTop"><i class="bi bi-arrow-up me-1"></i>Top</button>
+
+<div class="toast-pill" id="toastContainer"></div>
+
+<script src="../logic/script.js"></script>
+<script>
+function sortRooms(val) {
+  const grid = document.getElementById('roomGrid');
+  const cards = Array.from(grid.querySelectorAll('[data-id]'));
+  cards.sort((a, b) => {
+    const ra = hotelData.find(r => r.id === parseInt(a.dataset.id));
+    const rb = hotelData.find(r => r.id === parseInt(b.dataset.id));
+    if (!ra || !rb) return 0;
+    if (val === 'price-asc')  return ra.harga - rb.harga;
+    if (val === 'price-desc') return rb.harga - ra.harga;
+    if (val === 'rating')     return rb.rating - ra.rating;
+    return ra.id - rb.id;
+  });
+  cards.forEach(c => grid.appendChild(c));
+}
+
+function resetFilter() {
+  const searchEl = document.getElementById('searchRoom');
+  if (searchEl) searchEl.value = '';
+  searchRooms(''); 
+  const tabSemua = document.querySelector('[data-filter="semua"]');
+  if (tabSemua) filterRooms('semua', tabSemua);
+}
+</script>
+</body>
+</html>

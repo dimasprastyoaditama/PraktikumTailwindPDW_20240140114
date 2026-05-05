@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "nama": "Suite Prestige",
+    "tipe": "Suite",
+    "harga": 1500000,
+    "kapasitas": 2,
+    "fasilitas": ["WiFi", "AC", "TV 55\"", "Bathtub", "Mini Bar", "Balkon"],
+    "rating": 4.9,
+    "ulasan": 312,
+    "gambar": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80",
+    "deskripsi": "Kamar suite mewah dengan pemandangan kota yang menakjubkan dan fasilitas premium kelas dunia.",
+    "tersedia": true,
+    "badge": "Most Popular"
+  },
+  {
+    "id": 2,
+    "nama": "Deluxe Ocean View",
+    "tipe": "Deluxe",
+    "harga": 950000,
+    "kapasitas": 2,
+    "fasilitas": ["WiFi", "AC", "TV 43\"", "Shower", "Mini Bar"],
+    "rating": 4.7,
+    "ulasan": 198,
+    "gambar": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80",
+    "deskripsi": "Kamar deluxe dengan pemandangan laut langsung dari jendela kamar Anda.",
+    "tersedia": true,
+    "badge": "Best Value"
+  },
+  {
+    "id": 3,
+    "nama": "Standard Classic",
+    "tipe": "Standard",
+    "harga": 450000,
+    "kapasitas": 2,
+    "fasilitas": ["WiFi", "AC", "TV 32\"", "Shower"],
+    "rating": 4.5,
+    "ulasan": 421,
+    "gambar": "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80",
+    "deskripsi": "Kamar nyaman dengan fasilitas lengkap untuk perjalanan bisnis atau wisata.",
+    "tersedia": true,
+    "badge": null
+  },
+  {
+    "id": 4,
+    "nama": "Family Room",
+    "tipe": "Family",
+    "harga": 1200000,
+    "kapasitas": 4,
+    "fasilitas": ["WiFi", "AC", "TV 50\"", "Bathtub", "Dapur Kecil", "2 Kamar Tidur"],
+    "rating": 4.8,
+    "ulasan": 156,
+    "gambar": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80",
+    "deskripsi": "Kamar keluarga luas dengan dua kamar tidur dan ruang tamu yang nyaman.",
+    "tersedia": true,
+    "badge": "Family Pick"
+  },
+  {
+    "id": 5,
+    "nama": "Executive Business",
+    "tipe": "Executive",
+    "harga": 850000,
+    "kapasitas": 1,
+    "fasilitas": ["WiFi", "AC", "TV 43\"", "Work Desk", "Coffee Maker", "Safe Box"],
+    "rating": 4.6,
+    "ulasan": 87,
+    "gambar": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80",
+    "deskripsi": "Dirancang khusus untuk pebisnis dengan area kerja ergonomis dan koneksi internet cepat.",
+    "tersedia": false,
+    "badge": null
+  },
+  {
+    "id": 6,
+    "nama": "Junior Suite Garden",
+    "tipe": "Suite",
+    "harga": 1100000,
+    "kapasitas": 2,
+    "fasilitas": ["WiFi", "AC", "TV 50\"", "Bathtub", "Taman Pribadi", "Breakfast"],
+    "rating": 4.8,
+    "ulasan": 203,
+    "gambar": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&q=80",
+    "deskripsi": "Suite dengan taman pribadi yang asri, sempurna untuk pasangan yang mencari ketenangan.",
+    "tersedia": true,
+    "badge": "New"
+  }
+]
+
